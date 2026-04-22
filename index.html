@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzeria Peperoni - Węgorzewo | 87 427 10 22</title>
+  <meta name="description" content="Pizzeria Peperoni - najlepsza pizza w Węgorzewie. Zamów telefonicznie: 87 427 10 22. Dowóz gratis od 25 zł." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: #FDF6EC; color: #1A1209; }
+
+    /* NAV */
+    #banner {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      background: linear-gradient(90deg, #7B2D2D, #E85D04, #7B2D2D);
+      color: white; padding: 10px 16px; text-align: center;
+    }
+    #banner span { font-size: 14px; font-weight: 700; }
+    #banner a { color: white; }
+    #banner-close {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: white; cursor: pointer; font-size: 24px; line-height: 1;
+    }
+    nav {
+      position: fixed; left: 0; right: 0; z-index: 50;
+      background: rgba(253,246,236,0.97); backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(26,18,9,0.08);
+      transition: top 0.3s;
+    }
+    .nav-inner {
+      max-width: 1280px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-logo {
+      font-size: 22px; font-weight: 700; color: #7B2D2D;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Playfair Display', serif;
+    }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links button {
+      background: none; border: none; cursor: pointer;
+      font-weight: 700; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 0.08em; color: rgba(26,18,9,0.65);
+    }
+    .nav-phone {
+      display: flex; align-items: center; gap: 8px;
+      background: #E85D04; color: white;
+      padding: 10px 20px; border-radius: 999px;
+      font-weight: 700; font-size: 15px; text-decoration: none;
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; background: #1A1209;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('hero-pizza.png');
+      background-size: cover; background-position: center; opacity: 0.45;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(26,18,9,0.55), rgba(26,18,9,0.4), rgba(26,18,9,0.7));
+    }
+    .hero-content {
+      position: relative; z-index: 10; text-align: center;
+      padding: 0 24px; max-width: 900px; margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,93,4,0.9); border-radius: 999px;
+      padding: 10px 20px; margin-bottom: 24px; color: white; font-weight: 700; font-size: 14px;
+    }
+    .hero-title {
+      font-size: clamp(56px, 10vw, 100px); font-weight: 900; color: white;
+      line-height: 1.05; font-family: 'Playfair Display', serif;
+    }
+    .hero-title-orange { color: #E85D04; margin-bottom: 24px; }
+    .hero-sub {
+      font-size: clamp(16px, 2.5vw, 22px); color: rgba(255,255,255,0.85); margin-bottom: 40px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 16px;
+      background: #E85D04; color: white;
+      font-size: clamp(18px, 3vw, 28px); font-weight: 900;
+      padding: 18px 40px; border-radius: 16px; text-decoration: none;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232,93,4,0.5); }
+      50% { box-shadow: 0 0 0 14px rgba(232,93,4,0); }
+    }
+    .hero-chips { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .hero-chip {
+      background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.9);
+      padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    }
+    .hero-hours { margin-top: 40px; color: rgba(255,255,255,0.6); font-size: 14px; }
+    .hero-scroll {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 28px;
+    }
+
+    /* SECTIONS */
+    .section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      text-align: center; margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 52px); font-weight: 900;
+      color: #1A1209; font-family: 'Playfair Display', serif;
+    }
+    .section-title p { color: rgba(26,18,9,0.6); font-size: 16px; margin-top: 8px; }
+    .badge-label {
+      background: rgba(232,93,4,0.1); color: #E85D04;
+      padding: 6px 16px; border-radius: 999px; font-size: 12px;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      display: inline-block; margin-bottom: 12px;
+    }
+
+    /* CARDS GRID */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .card {
+      background: #FDF6EC; border-radius: 20px; padding: 36px 28px; text-align: center;
+    }
+    .card-icon { font-size: 48px; margin-bottom: 12px; }
+    .card-value {
+      font-size: 40px; font-weight: 700; margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+    }
+    .card-label { color: rgba(26,18,9,0.65); font-weight: 600; margin: 0; }
+    .card-sub { color: rgba(26,18,9,0.4); font-size: 13px; margin: 4px 0 0; }
+
+    /* MENU */
+    .cat-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 40px; }
+    .cat-btn {
+      padding: 10px 20px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 2px solid rgba(26,18,9,0.12); background: white; color: #1A1209;
+      transition: all 0.2s;
+    }
+    .cat-btn.active { border-color: #E85D04; background: #E85D04; color: white; }
+    .menu-items { display: grid; gap: 12px; }
+    .menu-item {
+      background: white; border: 1px solid rgba(26,18,9,0.08); border-radius: 16px;
+      padding: 20px 24px; display: flex; flex-wrap: wrap;
+      align-items: flex-start; justify-content: space-between; gap: 16px;
+    }
+    .menu-item-info { flex: 1; min-width: 200px; }
+    .menu-item-name {
+      font-size: 20px; font-weight: 700; color: #1A1209;
+      font-family: 'Playfair Display', serif; margin-bottom: 4px;
+    }
+    .menu-item-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; align-items: center; }
+    .badge-bestseller {
+      background: #E85D04; color: white; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .badge-new {
+      background: #2D6A4F; color: white; font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .menu-item-ingredients { color: rgba(26,18,9,0.55); font-size: 14px; }
+    .menu-prices { display: flex; gap: 10px; flex-wrap: wrap; }
+    .price-box {
+      background: #FDF6EC; border: 1px solid rgba(26,18,9,0.06);
+      border-radius: 12px; padding: 8px 16px; text-align: center; min-width: 70px;
+    }
+    .price-size {
+      font-size: 11px; color: rgba(26,18,9,0.45); text-transform: uppercase;
+      letter-spacing: 0.05em; font-weight: 700; display: block;
+    }
+    .price-val { font-size: 18px; font-weight: 900; color: #E85D04; display: block; }
+    .pizza-extras {
+      margin-top: 32px; background: white; border-radius: 16px; padding: 24px;
+      border: 1px solid rgba(232,93,4,0.15);
+    }
+    .pizza-extras h4 { font-weight: 700; margin-bottom: 12px; }
+    .order-box {
+      margin-top: 48px; text-align: center;
+    }
+    .order-box-inner {
+      display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
+      background: #FDF6EC; border: 2px solid rgba(232,93,4,0.2);
+      border-radius: 20px; padding: 32px 48px;
+    }
+    .order-box-inner a {
+      font-size: 40px; font-weight: 900; color: #E85D04; text-decoration: none;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* TOPPINGS */
+    .toppings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .topping-group { border-radius: 20px; padding: 24px; }
+    .topping-group h3 { font-weight: 700; font-size: 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .topping-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topping-chip {
+      background: white; padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; color: #1A1209;
+    }
+
+    /* AWARD SECTION */
+    .award-split {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 60px; align-items: center;
+    }
+    .award-img { border-radius: 24px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .award-img img { width: 100%; max-width: 380px; display: block; margin: 0 auto; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .contact-card { border-radius: 20px; padding: 28px; text-align: center; }
+
+    /* FOOTER */
+    footer {
+      background: #1A1209; color: rgba(255,255,255,0.7);
+      padding: 40px 24px; text-align: center;
+    }
+    footer p { margin-bottom: 6px; }
+    footer .footer-name { font-size: 24px; color: white; font-weight: 700; font-family: 'Playfair Display', serif; }
+
+    /* BURGER/DRINK PHOTOS */
+    .photo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
+    .photo-grid-drinks { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-bottom: 32px; }
+    .photo-grid-3 div, .photo-grid-drinks div { border-radius: 16px; overflow: hidden; }
+    .photo-grid-3 div { aspect-ratio: 4/3; }
+    .photo-grid-drinks div { aspect-ratio: 3/4; }
+    .photo-grid-3 img, .photo-grid-drinks img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .photo-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div id="banner">
+  <span>🔥 DZISIAJ: Pizza XL + napój GRATIS przy zamówieniu! Zadzwoń: <a href="tel:874271022">87 427 10 22</a></span>
+  <button id="banner-close" onclick="closeBanner()">×</button>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav" style="top:40px">
+  <div class="nav-inner">
+    <button class="nav-logo" onclick="scrollTo('hero')">Pizzeria Peperoni</button>
+    <div class="nav-links">
+      <button onclick="scrollTo('opinie')">Opinie</button>
+      <button onclick="scrollTo('menu')">Menu</button>
+      <button onclick="scrollTo('stworz-pizze')">Stwórz Pizzę</button>
+      <button onclick="scrollTo('kontakt')">Kontakt</button>
+    </div>
+    <a href="tel:874271022" class="nav-phone">📞 87 427 10 22</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="padding-top:120px">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🏆 Najpopularniejsza Pizzeria Węgorzewa 2025</div>
+    <div class="hero-title">Pizzeria</div>
+    <div class="hero-title hero-title-orange">Peperoni</div>
+    <p class="hero-sub">Autentyczna włoska pizza • Najlepsze składniki • Od ponad 10 lat</p>
+    <a href="tel:874271022" class="hero-cta">🔥 ZAMÓW TERAZ - 87 427 10 22</a>
+    <div class="hero-chips">
+      <span class="hero-chip">🚚 Darmowa dostawa od 25 zł</span>
+      <span class="hero-chip">⏱️ Gotowe w 30 minut</span>
+    </div>
+    <div class="hero-hours">
+      <p style="font-weight:700;margin-bottom:4px">Godziny otwarcia:</p>
+      <p>Pon-Czw: 12:00-21:00 • Pią-Sob: 11:00-23:00 • Ndz: 12:00-21:00</p>
+    </div>
+  </div>
+  <button class="hero-scroll" onclick="scrollTo('opinie')">↓</button>
+</section>
+
+<!-- OPINIE -->
+<section id="opinie" class="section" style="background:white">
+  <div class="container">
+    <div class="grid-3">
+      <div class="card" style="border:2px solid rgba(232,93,4,0.2)">
+        <div class="card-icon">⭐</div>
+        <div class="card-value" style="color:#E85D04">4.3/5.0</div>
+        <p class="card-label">236 opinii na Restaurank.pl</p>
+        <a href="https://restaurank.pl/miasto/wegorzewo/restauracja/pizzeria-peperoni" target="_blank" style="color:#7B2D2D;font-weight:700;font-size:14px;margin-top:12px;display:inline-block">Zobacz opinie →</a>
+      </div>
+      <div class="card" style="border:2px solid rgba(123,45,45,0.2)">
+        <div class="card-icon">🏆</div>
+        <div class="card-value" style="color:#7B2D2D">Najpopularniejsza</div>
+        <p class="card-label">Pizzeria Węgorzewa 2025</p>
+        <p class="card-sub">Nagroda Restaurank.pl</p>
+      </div>
+      <div class="card" style="border:2px solid rgba(45,106,79,0.2)">
+        <div class="card-icon">👥</div>
+        <div class="card-value" style="color:#2D6A4F">2000+</div>
+        <p class="card-label">Zadowolonych klientów</p>
+        <p class="card-sub">i wciąż rosnąca liczba!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAGRODY -->
+<section class="section" style="background:#F5EFE7">
+  <div class="container">
+    <div class="section-title">
+      <span style="font-size:48px;display:block;margin-bottom:12px">🏆</span>
+      <h2>Nagrody i Uznania</h2>
+      <p>Zaufali Nam: Instytucje, Wydarzenia, Społeczność</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:48px">
+      <div style="background:white;border:2px solid rgba(201,168,76,0.3);border-radius:20px;padding:32px 20px;text-align:center">
+        <div style="font-size:48px;font-weight:700;color:#C9A84C;margin-bottom:8px;font-family:'Playfair Display',serif">15+</div>
+        <p style="color:rgba(26,18,9,0.6);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.08em">Lat Doświadczenia</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(123,45,45,0.3);border-radius:20px;padding:32px 20px;text-align:center">
+        <div style="font-size:48px;font-weight:700;color:#7B2D2D;margin-bottom:8px;font-family:'Playfair Display',serif">7+</div>
+        <p style="color:rgba(26,18,9,0.6);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.08em">Nagród i Podziękowań</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(232,93,4,0.3);border-radius:20px;padding:32px 20px;text-align:center">
+        <div style="font-size:48px;font-weight:700;color:#E85D04;margin-bottom:8px;font-family:'Playfair Display',serif">2000+</div>
+        <p style="color:rgba(26,18,9,0.6);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:0.08em">Zadowolonych Klientów</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:48px">
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Wsparcie Żołnierzy</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2016</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Certyfikat uznania za wsparcie Batalionu 16. Anakondy</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Festiwal Kultury Łowieckiej</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2010</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Dyplom uczestnictwa w V Festiwalu Kultury Łowieckiej</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Zadowolony Konsument</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2016</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Certyfikat jako firma promująca najwyższą jakość</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Wspieramy edukację</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2009</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Podziękowania od Poradni Psychologiczno-Pedagogicznej</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Sponsor Półmaratonu Węgorza</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2015</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Podziękowanie za XI Półmaraton Węgorza i XIX Biegi Dziecięce</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">IX Półmaraton Węgorza</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2013</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Uznanie za życzliwość i bezinteresowną pomoc</p>
+      </div>
+      <div style="background:white;border:2px solid rgba(201,168,76,0.2);border-radius:20px;padding:28px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+          <h3 style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif">Wsparcie dzieci</h3>
+          <span style="background:#C9A84C;color:white;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-left:8px">2017</span>
+        </div>
+        <p style="color:rgba(26,18,9,0.6);font-size:14px;line-height:1.5">Podziękowanie od Przedszkola Tygrysek</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAGRODA 2025 -->
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="award-split">
+      <div class="award-img">
+        <img src="nagroda.png" alt="Najpopularniejsza Pizzeria Węgorzewa 2025" />
+      </div>
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#7B2D2D;color:white;padding:8px 18px;border-radius:999px;margin-bottom:20px">
+          <span>🏆</span><span style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em">Nagroda 2025</span>
+        </div>
+        <h2 style="font-size:clamp(32px,4vw,48px);font-weight:900;color:#1A1209;margin-bottom:16px;line-height:1.2;font-family:'Playfair Display',serif">
+          Najpopularniejsza<br /><span style="color:#7B2D2D">Pizzeria Węgorzewa</span>
+        </h2>
+        <p style="color:rgba(26,18,9,0.65);font-size:16px;line-height:1.7;margin-bottom:24px">
+          Za wyjątkową popularność wśród gości oraz zaufanie lokalnej społeczności. Restauracja, która zyskała serca mieszkańców i turystów Węgorzewa.
+        </p>
+        <a href="https://restaurank.pl/miasto/wegorzewo/restauracja/pizzeria-peperoni" target="_blank" style="display:inline-flex;align-items:center;gap:10px;background:#7B2D2D;color:white;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:15px">
+          Zobacz nasz profil na Restaurank.pl →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="section" style="background:#F5EFE7">
+  <div class="container">
+    <div class="section-title">
+      <span class="badge-label">Nasza oferta</span>
+      <h2>Menu</h2>
+    </div>
+
+    <!-- Burger photos (hidden by default) -->
+    <div id="burger-photos" class="photo-grid-3" style="display:none">
+      <div><img src="burger-1.jpg" alt="Burger 1" /></div>
+      <div><img src="burger-2.jpg" alt="Burger 2" /></div>
+      <div><img src="burger-3.jpg" alt="Burger 3" /></div>
+    </div>
+
+    <!-- Drink photos (hidden by default) -->
+    <div id="drink-photos" class="photo-grid-drinks" style="display:none">
+      <div><img src="drink-1.jpg" alt="Napój 1" /></div>
+      <div><img src="drink-2.jpg" alt="Napój 2" /></div>
+      <div><img src="drink-3.jpg" alt="Napój 3" /></div>
+      <div><img src="drink-4.jpg" alt="Napój 4" /></div>
+      <div><img src="drink-7.jpg" alt="Napój 5" /></div>
+      <div><img src="karta-drink-2.jpg" alt="Napój 6" /></div>
+      <div><img src="karta-drink-3.jpg" alt="Napój 7" /></div>
+    </div>
+
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="menu-items" id="menu-items"></div>
+
+    <div id="pizza-extras" class="pizza-extras" style="display:none">
+      <h4>Dodatki do pizzy</h4>
+      <div id="pizza-extras-content"></div>
+    </div>
+
+    <div class="order-box">
+      <div class="order-box-inner">
+        <p style="font-weight:600;color:rgba(26,18,9,0.65)">Zamówienia wyłącznie telefonicznie</p>
+        <a href="tel:874271022">87 427 10 22</a>
+        <p style="font-size:13px;color:rgba(26,18,9,0.45)">Dowóz gratis od 25 zł na terenie Węgorzewa</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STWÓRZ PIZZĘ -->
+<section id="stworz-pizze" class="section" style="background:white">
+  <div class="container" style="max-width:1000px">
+    <div class="section-title">
+      <span style="font-size:48px;display:block;margin-bottom:12px">🎨</span>
+      <h2>Stwórz Swoją Wymarzoną Pizzę</h2>
+      <p>Wybierz rozmiar, sos i ulubione składniki. Zadzwoń i powiedz nam co lubisz!</p>
+    </div>
+    <div class="toppings-grid">
+      <div class="topping-group" style="background:rgba(45,106,79,0.04);border:2px solid rgba(45,106,79,0.2)">
+        <h3 style="color:#2D6A4F">🥬 Warzywa <span style="font-size:13px;font-weight:400;color:rgba(26,18,9,0.45)">+3 zł</span></h3>
+        <div class="topping-chips">
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">pieczarki</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">papryka</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">cebula</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">oliwki</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">kukurydza</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">pomidor</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">rukola</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">jalapeño</span>
+          <span class="topping-chip" style="border:1px solid rgba(45,106,79,0.2)">ananas</span>
+        </div>
+      </div>
+      <div class="topping-group" style="background:rgba(232,93,4,0.04);border:2px solid rgba(232,93,4,0.2)">
+        <h3 style="color:#E85D04">🥩 Mięso <span style="font-size:13px;font-weight:400;color:rgba(26,18,9,0.45)">+5 zł</span></h3>
+        <div class="topping-chips">
+          <span class="topping-chip" style="border:1px solid rgba(232,93,4,0.2)">salami</span>
+          <span class="topping-chip" style="border:1px solid rgba(232,93,4,0.2)">szynka</span>
+          <span class="topping-chip" style="border:1px solid rgba(232,93,4,0.2)">boczek</span>
+          <span class="topping-chip" style="border:1px solid rgba(232,93,4,0.2)">kurczak</span>
+          <span class="topping-chip" style="border:1px solid rgba(232,93,4,0.2)">kebab</span>
+        </div>
+      </div>
+      <div class="topping-group" style="background:rgba(201,168,76,0.06);border:2px solid rgba(201,168,76,0.3)">
+        <h3 style="color:#C9A84C">🧀 Sery <span style="font-size:13px;font-weight:400;color:rgba(26,18,9,0.45)">+4 zł</span></h3>
+        <div class="topping-chips">
+          <span class="topping-chip" style="border:1px solid rgba(201,168,76,0.3)">ser feta</span>
+          <span class="topping-chip" style="border:1px solid rgba(201,168,76,0.3)">parmezan</span>
+          <span class="topping-chip" style="border:1px solid rgba(201,168,76,0.3)">camembert</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <a href="tel:874271022" style="display:inline-flex;align-items:center;gap:12px;background:#E85D04;color:white;font-size:18px;font-weight:700;padding:16px 36px;border-radius:16px;text-decoration:none">
+        📞 Zadzwoń i zamów swoją pizzę
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="section" style="background:#F5EFE7">
+  <div class="container" style="max-width:1000px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:60px;align-items:center">
+      <div style="background:#FDF6EC;border:2px solid rgba(232,93,4,0.15);border-radius:24px;padding:48px;text-align:center">
+        <div style="font-size:80px;margin-bottom:16px">🍕</div>
+        <div style="font-size:48px;font-weight:900;color:#E85D04;font-family:'Playfair Display',serif">10+</div>
+        <div style="font-weight:700;color:rgba(26,18,9,0.6);font-size:14px;text-transform:uppercase;letter-spacing:0.08em">lat tradycji</div>
+      </div>
+      <div>
+        <span style="font-size:48px;display:block;margin-bottom:16px">🍕</span>
+        <h2 style="font-size:clamp(32px,4vw,48px);font-weight:900;color:#1A1209;margin-bottom:20px;font-family:'Playfair Display',serif">Nasza Historia</h2>
+        <p style="color:rgba(26,18,9,0.65);font-size:16px;line-height:1.7;margin-bottom:16px">
+          Od ponad 10 lat pieczemy najlepsze pizze w Węgorzewie. Nasze ciasto wyrasta przez 24 godziny, a każda pizza jest przygotowywana z pasją i dbałością o szczegóły.
+        </p>
+        <p style="color:rgba(26,18,9,0.65);font-size:16px;line-height:1.7">
+          Każdego dnia nasz zespół dba o to, by każda pizza opuszczająca naszą kuchnię była doskonała. To nasza pasja i sposób na dzielenie się smakiem prawdziwej Italii.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="section" style="background:white">
+  <div class="container" style="max-width:1000px">
+    <div class="grid-4">
+      <div style="background:#FDF6EC;border-radius:20px;padding:24px;text-align:center">
+        <div style="width:56px;height:56px;background:#E85D04;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:white;font-size:22px;font-weight:900">✓</div>
+        <h3 style="font-weight:700;color:#1A1209;margin-bottom:4px">10+ lat</h3>
+        <p style="font-size:13px;color:rgba(26,18,9,0.5)">doświadczenia</p>
+      </div>
+      <div style="background:#FDF6EC;border-radius:20px;padding:24px;text-align:center">
+        <div style="width:56px;height:56px;background:#2D6A4F;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:white;font-size:22px;font-weight:900">✓</div>
+        <h3 style="font-weight:700;color:#1A1209;margin-bottom:4px">Świeże składniki</h3>
+        <p style="font-size:13px;color:rgba(26,18,9,0.5)">codziennie</p>
+      </div>
+      <div style="background:#FDF6EC;border-radius:20px;padding:24px;text-align:center">
+        <div style="width:56px;height:56px;background:#7B2D2D;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:white;font-size:22px;font-weight:900">✓</div>
+        <h3 style="font-weight:700;color:#1A1209;margin-bottom:4px">Tradycyjne przepisy</h3>
+        <p style="font-size:13px;color:rgba(26,18,9,0.5)">włoskie receptury</p>
+      </div>
+      <div style="background:#FDF6EC;border-radius:20px;padding:24px;text-align:center">
+        <div style="width:56px;height:56px;background:#C9A84C;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:white;font-size:22px;font-weight:900">✓</div>
+        <h3 style="font-weight:700;color:#1A1209;margin-bottom:4px">2000+ klientów</h3>
+        <p style="font-size:13px;color:rgba(26,18,9,0.5)">zadowolonych</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt" class="section" style="background:#F5EFE7">
+  <div class="container" style="max-width:900px">
+    <div class="section-title">
+      <h2>Kontakt</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card" style="background:white;border:2px solid rgba(26,18,9,0.06)">
+        <div style="font-size:40px;margin-bottom:12px">📍</div>
+        <h3 style="font-size:22px;margin-bottom:8px;font-family:'Playfair Display',serif">Adres</h3>
+        <p style="color:rgba(26,18,9,0.7);font-weight:600;line-height:1.7">ul. Zamkowa 10C<br />11-600 Węgorzewo</p>
+      </div>
+      <div class="contact-card" style="background:#E85D04">
+        <div style="font-size:40px;margin-bottom:12px">📞</div>
+        <h3 style="font-size:22px;color:white;margin-bottom:8px;font-family:'Playfair Display',serif">Telefon</h3>
+        <a href="tel:874271022" style="font-size:32px;font-weight:900;color:white;text-decoration:none;display:block;margin-bottom:8px;font-family:'Playfair Display',serif">87 427 10 22</a>
+        <p style="color:rgba(255,255,255,0.8);font-size:13px">Zamówienia i rezerwacje</p>
+      </div>
+      <div class="contact-card" style="background:white;border:2px solid rgba(26,18,9,0.06)">
+        <div style="font-size:40px;margin-bottom:12px">🕐</div>
+        <h3 style="font-size:22px;margin-bottom:12px;font-family:'Playfair Display',serif">Godziny otwarcia</h3>
+        <div style="color:rgba(26,18,9,0.7);font-size:14px;line-height:2;font-weight:600">
+          <p>Pon–Czw: <strong style="color:#E85D04">12:00–21:00</strong></p>
+          <p>Pią–Sob: <strong style="color:#E85D04">11:00–23:00</strong></p>
+          <p>Niedziela: <strong style="color:#E85D04">12:00–21:00</strong></p>
+        </div>
+      </div>
+      <div class="contact-card" style="background:#7B2D2D">
+        <div style="font-size:40px;margin-bottom:12px">🏆</div>
+        <h3 style="font-size:22px;color:white;margin-bottom:8px;font-family:'Playfair Display',serif">Restaurank.pl</h3>
+        <p style="color:rgba(255,255,255,0.75);font-size:14px;margin-bottom:16px">Zarezerwuj stolik i przeczytaj opinie</p>
+        <a href="https://restaurank.pl/miasto/wegorzewo/restauracja/pizzeria-peperoni" target="_blank" style="display:inline-block;background:white;color:#7B2D2D;font-weight:700;padding:10px 24px;border-radius:12px;text-decoration:none;font-size:14px">Sprawdź profil →</a>
+      </div>
+    </div>
+    <div style="margin-top:32px;border-radius:20px;overflow:hidden;border:2px solid rgba(26,18,9,0.08)">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2363.5!2d21.7418!3d54.2168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTTCsDEzJzAwLjUiTiAyMcKwNDQnMzAuNSJF!5e0!3m2!1spl!2spl!4v1" width="100%" height="300" style="border:0;display:block" allowfullscreen loading="lazy" title="Mapa"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:900px;margin:0 auto">
+    <p class="footer-name">Pizzeria Peperoni</p>
+    <p>ul. Zamkowa 10C, 11-600 Węgorzewo</p>
+    <p>📞 87 427 10 22 • Dowóz gratis od 25 zł</p>
+    <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:16px">© <span id="year"></span> Pizzeria Peperoni. Wszelkie prawa zastrzeżone.</p>
+  </div>
+</footer>
+
+<script>
+// Menu data
+const MENU = {"categories":[{"name":"Pizza","items":[{"name":"1. Margherita","ingredients":"sos pomidorowy, mozzarella, mix ziół","prices":{"M 30cm":"25","L 40cm":"50","XL 60cm":"66"}},{"name":"2. Funghetta","ingredients":"sos pomidorowy, mozzarella, pieczarki, mix ziół","prices":{"M 30cm":"31","L 40cm":"55","XL 60cm":"70"}},{"name":"3. Prosciutto","ingredients":"sos pomidorowy, mozzarella, szynka, mix ziół","prices":{"M 30cm":"33","L 40cm":"57","XL 60cm":"72"}},{"name":"4. Salami","ingredients":"sos pomidorowy, mozzarella, salami, mix ziół","prices":{"M 30cm":"35","L 40cm":"57","XL 60cm":"72"}},{"name":"5. Koko Spoko","ingredients":"sos pomidorowy, mozzarella, kurczak, kukurydza, mix ziół","prices":{"M 30cm":"35","L 40cm":"57","XL 60cm":"72"}},{"name":"6. Capriciossa","ingredients":"sos pomidorowy, mozzarella, pieczarki, szynka, mix ziół","prices":{"M 30cm":"36","L 40cm":"58","XL 60cm":"73"}},{"name":"7. Sycyliana","ingredients":"sos pomidorowy, mozzarella, kurczak, ananas, mix ziół","prices":{"M 30cm":"36","L 40cm":"58","XL 60cm":"73"}},{"name":"9. Trio Serów","ingredients":"sos pomidorowy, feta, mozzarella, camembert, mix ziół","prices":{"M 30cm":"38","L 40cm":"61","XL 60cm":"78"},"isNew":true},{"name":"10. Tonno","ingredients":"sos pomidorowy, mozzarella, cebula, tuńczyk, kukurydza, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"81"},"isNew":true},{"name":"11. Rustico","ingredients":"sos pomidorowy, mozzarella, pieczarki, cebula, boczek, papryka świeża, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"81"}},{"name":"12. Carnetta","ingredients":"sos pomidorowy, mozzarella, mięso mielone, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"81"}},{"name":"13. Peperoni Diablo","ingredients":"sos pomidorowy, mozzarella, salami, papryka jalapeño, cebula, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"81"},"bestseller":true},{"name":"14. Hawai","ingredients":"sos pomidorowy, mozzarella, pieczarki, pomidor, papryka świeża, oliwki, kukurydza, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"81"}},{"name":"15. Pollo","ingredients":"sos pomidorowy, mozzarella, kurczak, kapusta pekińska z majonezem, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"82"}},{"name":"16. Vegetariana","ingredients":"sos pomidorowy, mozzarella, pieczarki, pomidor, papryka świeża, oliwki, kukurydza, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"82"}},{"name":"18. Venezia","ingredients":"sos pomidorowy, mozzarella, kurczak, boczek, kukurydza, papryka świeża, mix ziół","prices":{"M 30cm":"39","L 40cm":"64","XL 60cm":"82"}},{"name":"19. Mexicana","ingredients":"sos pomidorowy, mozzarella, szynka, salami, kukurydza, papryka jalapeño, mix ziół","prices":{"M 30cm":"40","L 40cm":"65","XL 60cm":"84"}},{"name":"20. Chłopska","ingredients":"sos pomidorowy, mozzarella, cebula, pieczarki, kiełbasa, boczek, papryka świeża, czosnek, mix ziół","prices":{"M 30cm":"40","L 40cm":"65","XL 60cm":"84"}},{"name":"22. Costa","ingredients":"sos pomidorowy, mozzarella, pieczarki, szynka, salami, ananas, mix ziół","prices":{"M 30cm":"40","L 40cm":"65","XL 60cm":"84"}},{"name":"23. Ortagi","ingredients":"sos pomidorowy, mozzarella, brokuł, kalafior, marchew, mix ziół","prices":{"M 30cm":"40","L 40cm":"65","XL 60cm":"84"}},{"name":"25. Composizione","ingredients":"sos pomidorowy, mozzarella, 5 dowolnych składników, mix ziół","prices":{"M 30cm":"42","L 40cm":"65","XL 60cm":"86"}},{"name":"28. Szarpanka","ingredients":"wieprzowina szarpana, sos czosnkowy, mozzarella, korniszon, cebula, mix ziół","prices":{"M 30cm":"40","L 40cm":"69","XL 60cm":"90"}}]},{"name":"Burgery","items":[{"name":"Burger z Wołowiną","ingredients":"kotlet wołowy 200g, ogórek kiszony, pomidor, mix sałat, cebula, ser cheddar, boczek, majonez, ketchup","prices":{"Porcja":"41"}},{"name":"Burger Drobiowy","ingredients":"filet panierowany 200g, ogórek kiszony, pomidor, mix sałat, cebula, ser cheddar, majonez, ketchup","prices":{"Porcja":"39"}},{"name":"Burger z Szarpanką","ingredients":"wieprzowina szarpana 200g, boczek, sałata, ogórek kiszony, pomidor, cebula, cheddar, sos czosnkowy","prices":{"Porcja":"41"}},{"name":"Burger z Camembertem","ingredients":"ser camembert, sałata, ogórek, pomidor, żurawina","prices":{"Porcja":"39"}}]},{"name":"Sałatki","items":[{"name":"Peperoni","ingredients":"grzanki czosnkowe, mix sałat, panierowane kawałki kurczaka, ogórek, pomidor, cebula, sos vinegret","prices":{"Porcja":"35"}},{"name":"Indonezyjska","ingredients":"grzanki czosnkowe, mix sałat, ogórek, pomidor, cebula, ananas, pomarańcza, kurczak grillowany, prażone pestki dyni i słonecznika, sos vinegret","prices":{"Porcja":"41"}},{"name":"Grecka","ingredients":"grzanki czosnkowe, mix sałat, ogórek, pomidor, cebula, ser feta, oliwki, sos vinegret","prices":{"Porcja":"35"}}]},{"name":"Makarony z pieca","items":[{"name":"Peperoni","ingredients":"filet drobiowy, makaron, cebula, pieczarki, sos śmietanowy, mozzarella","prices":{"Porcja":"42"}},{"name":"Chłopski","ingredients":"gyros wieprzowy, makaron, boczek, cebula, czosnek, sos carbonara, mozzarella","prices":{"Porcja":"42"}},{"name":"Meksykański","ingredients":"filet drobiowy, makaron, pieczarki, papryka jalapeño, cebula, kukurydza, mozzarella","prices":{"Porcja":"42"}}]},{"name":"Zapiekanki z pieca","items":[{"name":"Zapiekanka Pepperoni","ingredients":"filet drobiowy, opiekane ziemniaki, cebula, pieczarki, sos śmietanowy, mozzarella","prices":{"Porcja":"41"}},{"name":"Zapiekanka Chłopska","ingredients":"gyros wieprzowy, opiekane ziemniaki, boczek, cebula, czosnek, sos carbonara, mozzarella","prices":{"Porcja":"41"}},{"name":"Zapiekanka Szarpana","ingredients":"szarpana wieprzowina, ziemniaki opiekane, cebula, papryka, sos czosnkowy, mozzarella","prices":{"Porcja":"39"}},{"name":"Indonezyjska","ingredients":"gyros wieprzowy, opiekane ziemniaki, boczek, cebula, czosnek, sos carbonara, mozzarella","prices":{"Porcja":"39"}}]},{"name":"Makarony","items":[{"name":"Tagiatelle z Krewetkami","ingredients":"makaron, 8 krewetek, białe wino, masło czosnkowe, pomidor koktajlowy, ser parmezan, natka pietruszki","prices":{"Porcja":"42"}},{"name":"Tagiatelle z Krewetkami na Ostro","ingredients":"makaron, 8 krewetek, jalapeño, sos pomidorowy, czosnek, pomidor koktajlowy, natka pietruszki","prices":{"Porcja":"42"}},{"name":"Tagiatelle Bolognese","ingredients":"makaron, mięso mielone, sos bolognese","prices":{"Porcja":"39"}},{"name":"Tagiatelle Carbonara","ingredients":"makaron, boczek, czosnek, cebula, sos carbonara","prices":{"Porcja":"39"}}]},{"name":"Przekąski","items":[{"name":"Pieczywo Czosnkowe","ingredients":"4 grzanki czosnkowe zapiekane mozzarellą z suszonymi pomidorami","prices":{"Porcja":"14"}},{"name":"Pieczywo z Szynką i Salami","ingredients":"4 grzanki czosnkowe z szynką, zapiekane mozzarellą z suszonymi pomidorami","prices":{"Porcja":"16"}},{"name":"Pieczywo z Camembertem i Rukolą","ingredients":"4 grzanki czosnkowe zapiekane z camembertem oraz suszonymi pomidorami","prices":{"Porcja":"16"}},{"name":"Pieczywo z Krewetkami","ingredients":"4 grzanki czosnkowe z krewetkami zapiekane mozzarellą z suszonymi pomidorami","prices":{"Porcja":"25"}},{"name":"Krewetki z Pieca","ingredients":"8 krewetek na białym winie z masłem czosnkowym, pomidorkami koktajlowymi, pieczywem czosnkowym i sałatką z rukoli","prices":{"Porcja":"35"}},{"name":"Frytki","ingredients":"200g","prices":{"Porcja":"17"}},{"name":"Krążki Cebulowe","ingredients":"200g","prices":{"Porcja":"17"}}]},{"name":"Kubki","items":[{"name":"Kubek Peperoni","ingredients":"kurczak, frytki, mix sałat, sos czosnkowy, ketchup","prices":{"Porcja":"37"}},{"name":"Kubek Chłopski","ingredients":"gyros wieprzowy, frytki, mix sałat, sos czosnkowy, ketchup","prices":{"Porcja":"37"}},{"name":"Kubek z Szarpanką","ingredients":"frytki, szarpana wieprzowina, mix sałat, sos czosnkowy, ketchup","prices":{"Porcja":"37"}}]},{"name":"Napoje","items":[{"name":"Coca-Cola / Coca-Cola Zero","prices":{"0,25L":"7","0,5L":"10"}},{"name":"Fanta / Sprite","prices":{"0,25L":"7","0,5L":"10"}},{"name":"Kinley Tonic Water","prices":{"0,25L":"7","0,5L":"10"}},{"name":"Fuze Tea","prices":{"0,25L":"7","0,5L":"10"}},{"name":"Cappy (sok)","prices":{"0,25L":"7","0,33L":"9"}},{"name":"Burn (energetyk)","prices":{"0,25L":"9"}},{"name":"Woda mineralna","prices":{"0,5L":"5"}}]}],"extras":{"pizza_additions":[{"name":"Dodatkowy ser","prices":{"M":"6","L":"8","XL":"12"}},{"name":"Dodatek mięsny lub wegetariański","prices":{"M":"6","L":"8","XL":"12"}}],"sauces":["czosnkowy","meksykański","ketchup","słodkie chili","koperkowo-czosnkowy","oliwa z czosnkiem i ziołami"],"sauce_price":"4 zł (50ml)"}};
+
+const ICONS = {"Pizza":"🍕","Burgery":"🍔","Sałatki":"🥗","Makarony z pieca":"🍝","Zapiekanki z pieca":"🥘","Makarony":"🍝","Przekąski":"🥨","Kubki":"🍟","Napoje":"🥤"};
+
+let activeCategory = "Pizza";
+
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+function closeBanner() {
+  document.getElementById('banner').style.display = 'none';
+  document.getElementById('main-nav').style.top = '0';
+  document.getElementById('hero').style.paddingTop = '80px';
+}
+
+function renderMenu() {
+  const tabs = document.getElementById('cat-tabs');
+  const items = document.getElementById('menu-items');
+  const burgerPhotos = document.getElementById('burger-photos');
+  const drinkPhotos = document.getElementById('drink-photos');
+  const pizzaExtras = document.getElementById('pizza-extras');
+
+  // Tabs
+  tabs.innerHTML = MENU.categories.map(cat => `
+    <button class="cat-btn ${cat.name === activeCategory ? 'active' : ''}" onclick="setCategory('${cat.name}')">
+      ${ICONS[cat.name] || '🍽️'} ${cat.name}
+    </button>
+  `).join('');
+
+  // Photos
+  burgerPhotos.style.display = activeCategory === 'Burgery' ? 'grid' : 'none';
+  drinkPhotos.style.display = activeCategory === 'Napoje' ? 'grid' : 'none';
+
+  // Items
+  const cat = MENU.categories.find(c => c.name === activeCategory);
+  items.innerHTML = cat.items.map(item => `
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-badges">
+          <span class="menu-item-name">${item.name}</span>
+          ${item.bestseller ? '<span class="badge-bestseller">🔥 BESTSELLER</span>' : ''}
+          ${item.isNew ? '<span class="badge-new">NOWOŚĆ</span>' : ''}
+        </div>
+        ${item.ingredients ? `<p class="menu-item-ingredients">${item.ingredients}</p>` : ''}
+      </div>
+      <div class="menu-prices">
+        ${Object.entries(item.prices).map(([size, price]) => `
+          <div class="price-box">
+            <span class="price-size">${size}</span>
+            <span class="price-val">${price} zł</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // Pizza extras
+  if (activeCategory === 'Pizza') {
+    pizzaExtras.style.display = 'block';
+    document.getElementById('pizza-extras-content').innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:12px">
+        ${MENU.extras.pizza_additions.map(a => `
+          <div style="font-size:14px"><strong>${a.name}:</strong> M +${a.prices.M} zł / L +${a.prices.L} zł / XL +${a.prices.XL} zł</div>
+        `).join('')}
+      </div>
+      <div style="font-size:14px"><strong>Sosy (${MENU.extras.sauce_price}):</strong> ${MENU.extras.sauces.join(', ')}</div>
+    `;
+  } else {
+    pizzaExtras.style.display = 'none';
+  }
+}
+
+function setCategory(name) {
+  activeCategory = name;
+  renderMenu();
+}
+
+// Init
+document.getElementById('year').textContent = new Date().getFullYear();
+renderMenu();
+</script>
+</body>
+</html>
